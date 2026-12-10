@@ -19,8 +19,8 @@ Models Compared:
 **Key Findings:**
 - **SARIMAX** beats the seasonal naive baseline clearly at 1 h (CV RMSLE 0.335 vs 0.468, all 6 folds), but loses to it at 24 h and 168 h on average (0.513 and 0.551 vs 0.468), because a single seasonal period of 24 h cannot represent different weekday and weekend daily profiles.
 - SARIMAX is much **more stable across folds** than the baseline (RMSLE std 0.030-0.046 vs 0.108) and generalises to the hold-out almost unchanged.
-- **LSTM:** ⏳ TBD (fill in after running `02_individual_adam.ipynb`).
-- **Overall winner per horizon:** ⏳ TBD.
+- **LSTM** beats the baseline at every horizon (CV RMSLE 0.299 / 0.293 / 0.310 at 1 h / 24 h / 168 h vs 0.468; 6/6, 6/6 and 5/6 folds), because it learns separate working-day and weekend daily profiles.
+- **Overall winner per horizon:** LSTM at 1 h, 24 h and 168 h, on both CV and hold-out.
 
 ## Repository Structure
 
@@ -68,9 +68,9 @@ Mean over the 6 CV folds (Apr-Sep 2012), RMSLE (lower is better). Full tables wi
 
 | Horizon | Seasonal naive | SARIMAX (s=24) | LSTM | Best model |
 |---|---|---|---|---|
-| 1 h | 0.468 | **0.335** | ⏳ TBD | ⏳ TBD |
-| 24 h | 0.468 | 0.513 | ⏳ TBD | ⏳ TBD |
-| 168 h | 0.468 | 0.551 | ⏳ TBD | ⏳ TBD |
+| 1 h | 0.468 | 0.335 | **0.299** | LSTM |
+| 24 h | 0.468 | 0.513 | **0.293** | LSTM |
+| 168 h | 0.468 | 0.551 | **0.310** | LSTM |
 
 The baseline forecasts every horizon from the same lag (168 h), so its score does not change with the horizon.
 
@@ -81,15 +81,22 @@ The baseline forecasts every horizon from the same lag (168 h), so its score doe
 | 24 h | 84.3 | 124.5 | 0.513 | 3 / 6 |
 | 168 h | 90.3 | 131.5 | 0.551 | 2 / 6 |
 
+**LSTM details (CV, mean over folds):**
+| Horizon | MAE | RMSE | RMSLE | Folds better than baseline |
+|---|---|---|---|---|
+| 1 h | 48.5 | 76.0 | 0.299 | 6 / 6 |
+| 24 h | 47.4 | 73.8 | 0.293 | 6 / 6 |
+| 168 h | 50.6 | 76.7 | 0.310 | 5 / 6 |
+
 Baseline (CV): MAE 59.9, RMSE 101.1, RMSLE 0.468.
 
-**Hold-out (Oct-Dec 2012), RMSLE:** SARIMAX 0.353 / 0.515 / 0.560 at 1 h / 24 h / 168 h; baseline 0.461; LSTM ⏳ TBD.
+**Hold-out (Oct-Dec 2012), RMSLE:** SARIMAX 0.353 / 0.515 / 0.560 at 1 h / 24 h / 168 h; baseline 0.461; LSTM 0.286 / 0.281 / 0.273.
 
-**Stability (std of RMSLE across CV folds):** SARIMAX 0.030 / 0.042 / 0.046 (1 h / 24 h / 168 h); seasonal naive 0.108; LSTM ⏳ TBD.
+**Stability (std of RMSLE across CV folds):** SARIMAX 0.030 / 0.042 / 0.046 (1 h / 24 h / 168 h); seasonal naive 0.108; LSTM 0.041 / 0.055 / 0.072.
 
 **Selected configurations:**
 - SARIMAX: `(1,0,1)(1,1,1,24)`, 90-day sliding training window, chosen on the Jan-Mar 2012 tuning folds (6 configurations, 39.5 min); mean fit time 202 s per fold.
-- LSTM: ⏳ TBD (lookback, hidden units, learning rate from the tuning table).
+- LSTM: lookback 336 h, 32 hidden units, learning rate 0.003, 15 epochs, expanding training window, chosen on the Jan-Mar 2012 tuning folds (8 configurations, 2.3 min on a Colab GPU); mean training time 8 s per fold.
 
 ##  Quick Start
 
@@ -140,8 +147,8 @@ jupyter
 
 - **Seasonal naive** is a strong benchmark at 24 h and 168 h because it already contains the weekly pattern; it is hard to beat with a model that has a single daily profile.
 - **SARIMAX (s=24)** is excellent for next-hour forecasts and fully interpretable (weather and calendar effects as multiplicative factors, e.g. about 6% lower demand in rain/snow), but cannot separate working-day and weekend profiles: its largest errors are the commuting peaks (08:00, 17:00-18:00) on non-working days. Seasonal differencing (`D = 1`) improved validation RMSLE by about 5-6% but doubled the fit time, and the seasonal MA term sits at the invertibility boundary (-0.998), hinting at a nearly fixed daily template.
-- **LSTM:** ⏳ TBD.
-- **Business relevance:** day-ahead forecasts support rebalancing bikes and staffing redistribution vans; week-ahead forecasts support shift planning and the scheduling of maintenance in low-demand windows. ⏳ TBD: which model to use for which horizon.
+- **LSTM** is the most accurate model at every horizon (RMSLE 11% lower than SARIMAX at 1 h, 43-44% lower at 24 h and 168 h). It reproduces both the two commuter peaks on working days and the single midday peak at weekends: at 08:00 on non-working days its MAE is about 35, against about 290 for SARIMAX. Hour of day and past demand are its most important inputs (permutation importance). Its weaknesses are under-predicted evening peaks on working days, holidays the calendar does not flag (Easter Sunday), a slight downward bias from training on the log scale, and the lack of interpretable coefficients.
+- **Business relevance:** day-ahead forecasts support rebalancing bikes and staffing redistribution vans; week-ahead forecasts support shift planning and the scheduling of maintenance in low-demand windows. The LSTM is recommended for both day-ahead and week-ahead forecasts; SARIMAX remains useful for explaining weather and calendar effects.
 - **Limitations:** weather is assumed known over the horizon (optimistic); only days 1-19 of each month are available; one dataset covering two years; two models.
 
 ##  References
