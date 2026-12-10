@@ -32,10 +32,10 @@ Models Compared:
 
 **notebooks/**
 
-- 01_joint_eda.ipynb *(joint EDA, problem definition, validation strategy)*
-- 02_individual_abijith.ipynb *(baseline + SARIMAX)*
+- Joint_EDA.ipynb *(joint EDA, problem definition, validation strategy)*
+- Abijith Notebook -SARIMAX.ipynb *(baseline + SARIMAX)*
 - 02_individual_adam.ipynb *(baseline + LSTM)*
-- 03_group_comparison.ipynb *(reads the two result files, builds the comparison)*
+- Group Comparison.ipynb *(reads the two result files, builds the comparison)*
 
 **results/**
 
@@ -68,9 +68,9 @@ Mean over the 6 CV folds (Apr-Sep 2012), RMSLE (lower is better). Full tables wi
 
 | Horizon | Seasonal naive | SARIMAX (s=24) | LSTM | Best model |
 |---|---|---|---|---|
-| 1 h | 0.468 | 0.335 | **0.299** | LSTM |
-| 24 h | 0.468 | 0.513 | **0.293** | LSTM |
-| 168 h | 0.468 | 0.551 | **0.310** | LSTM |
+| 1 h | 0.468 | 0.335 | 0.299 | LSTM |
+| 24 h | 0.468 | 0.513 | 0.293 | LSTM |
+| 168 h | 0.468 | 0.551 | 0.310 | LSTM |
 
 The baseline forecasts every horizon from the same lag (168 h), so its score does not change with the horizon.
 
@@ -139,7 +139,7 @@ jupyter
 |---|---|---|---|
 | Abijith ANTO | Baseline + SARIMAX (s=24, weather regressors) | Section 2 (data overview, time structure), section 3 (target, outliers) | Repository, README, reference check |
 | Adam DHAOUI | Baseline + LSTM encoder-decoder | Section 4 (trend, seasonality, weather effects) | AI log, group discussion draft, proofreading |
-| Both | | Section 5 (problem definition, validation strategy) | `03_group_comparison.ipynb` |
+| Both | | Section 5 (problem definition, validation strategy) | `Group Comparison.ipynb` |
 
 *(Proposed split after the group went from three to two members; adjust to what you actually agreed.)*
 
