@@ -152,7 +152,4 @@ Pin the exact versions of your environment with `pip freeze` before submission.
 ## 📚 References
 
 - Fanaee-T, H. and Gama, J. (2014) 'Event labeling combining ensemble detectors and background knowledge', *Progress in Artificial Intelligence*, 2(2-3), pp. 113-127.
-- Hochreiter, S. and Schmidhuber, J. (1997) 'Long short-term memory', *Neural Computation*, 9(8), pp. 1735-1780.
-- Hyndman, R.J. and Athanasopoulos, G. (2021) *Forecasting: principles and practice*. 3rd edn. Melbourne: OTexts. Available at: https://otexts.com/fpp3/ (Accessed: <date>).
-- Kaggle (2014) *Bike Sharing Demand*. Available at: https://www.kaggle.com/competitions/bike-sharing-demand (Accessed: <date>).
-- Seabold, S. and Perktold, J. (2010) 'statsmodels: econometric and statistical modeling with Python', *Proceedings of the 9th Python in Science Conference*, pp. 92-96.
+- Hochreiter, S. and Schmidhuber, J. (1997) - Kaggle (2014) *Bike Sharing Demand*. Available at: https://www.kaggle.com/competitions/bike-sharing-demand.
