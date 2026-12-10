@@ -1,8 +1,11 @@
 #Bike Sharing Demand Forecasting (GHA)
 
 **Module:** Advanced Forecasting Techniques for Data Scientists
+
 **Group members:** Abijith ANTO, Adam DHAOUI
+
 **Dataset:** Capital Bikeshare hourly demand, Washington DC, 2011-2012 ([Kaggle: Bike Sharing Demand](https://www.kaggle.com/competitions/bike-sharing-demand/data); original data: Fanaee-T and Gama, 2014)
+
 **Repository:** https://github.com/abijithanto/bike-sharing-demand-forecasting-ITLB366_26A---Group-3-
 
 ## 1. Project overview
@@ -28,7 +31,7 @@ Models Compared:
 
 **data/**
 
-- train.csv *(Kaggle competition file, not redistributed; see Dataset)*
+- train.csv *(Kaggle dataset)*
 
 **notebooks/**
 
@@ -48,7 +51,7 @@ Models Compared:
 
 ## Dataset
 
-**Source:** [Kaggle, Bike Sharing Demand](https://www.kaggle.com/competitions/bike-sharing-demand/data); original data: Fanaee-T and Gama (2014). Only `train.csv` is used: it contains days 1-19 of each month (24 contiguous blocks, 10,886 hourly rows); days 20 to month end are in the unlabeled `test.csv`. The raw file is never modified. To reproduce: accept the competition rules on Kaggle, download `train.csv` and place it in `data/` (the data is not redistributed here).
+**Source:** [Kaggle, Bike Sharing Demand](https://www.kaggle.com/competitions/bike-sharing-demand/data). Only `train.csv` is used: it contains days 1-19 of each month (24 contiguous blocks, 10,886 hourly rows); days 20 to month end are in the unlabeled `test.csv`. The raw file is never modified. 
 
 **Hourly modelling frame** (built identically in all notebooks, 17,256 hourly rows of which 10,886 are observed):
 | Column | Type | Description |
@@ -64,7 +67,7 @@ Models Compared:
 
 ## Results Summary
 
-Mean over the 6 CV folds (Apr-Sep 2012), RMSLE (lower is better). Full tables with MAE and RMSE are in `results/summary_table.csv`.
+Mean over the 6 CV folds (Apr-Sep 2012), RMSLE (lower is better). Full tables with MAE and RMSE are in `summary_table.csv`.
 
 | Horizon | Seasonal naive | SARIMAX (s=24) | LSTM | Best model |
 |---|---|---|---|---|
@@ -154,3 +157,8 @@ jupyter
 ##  References
 
 - Fanaee-T, H. and Gama, J. (2014) 'Event labeling combining ensemble detectors and background knowledge', *Progress in Artificial Intelligence*, 2(2-3), pp. 113-127.
+- Kaggle (2014) Bike Sharing Demand. Available at: https://www.kaggle.com/competitions/bike-sharing-demand.
+
+##  AI Disclosure
+
+"Throughout the preparation of this notebook, AI tools were used Perplexity was used to plan the project, draft the notebook structure and code, and suggest the validation design. Prompts included: 'Write a seasonal-naive baseline that forecasts each hour as the observed count from 168 hours (one week) earlier, returning NaN where that hour is unavailable,Build a small grid of non-seasonal and seasonal orders. Optionally trim it when QUICK is on. For each combination, run the tuning origins, score the 24-hour horizon, and record mean rmsle, mae, aic, fit time, and convergence. Sort the results by 24-hour rmsle, print tuning duration, and select the best configuration'. All AI-generated contributions were critically evaluated, run on the real data, and rewritten where needed. Available at: https://www.perplexity.ai/session/0bc61ea6-aeb1-4b9b-95bf-4843ed94bb3c?view=thread"
