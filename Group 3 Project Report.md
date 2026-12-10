@@ -1,116 +1,158 @@
-# Project Report: Bike Sharing Demand Forecasting
+#Bike Sharing Demand Forecasting (GHA)
 
 **Module:** Advanced Forecasting Techniques for Data Scientists
-**Group members:** Abijith, Ali, Adam
+**Group members:** Abijith ANTO, Adam DHAOUI
 **Dataset:** Capital Bikeshare hourly demand, Washington DC, 2011-2012 ([Kaggle: Bike Sharing Demand](https://www.kaggle.com/competitions/bike-sharing-demand/data); original data: Fanaee-T and Gama, 2014)
-**Repository:** <paste GitHub repo link here>
+**Repository:** https://github.com/abijithanto/bike-sharing-demand-forecasting-ITLB366_26A---Group-3-
 
----
+## 1. Project overview
 
-## 1. Project summary
+Objective: Forecast hourly bike rentals (`count`) for horizons of 1 h, 24 h (day-ahead) and 168 h (week-ahead), using weather and calendar information assumed known over the horizon. Predict hourly average air temperature for 24-168 hour horizons using a 10-minute weather dataset.
 
-We forecast hourly bike rental demand (`count`) at multiple horizons (to be confirmed in the joint notebook, e.g. 1h, 24h, 168h). The group jointly performs the EDA and agrees the validation strategy (rolling-origin plus a final hold-out). Each member then implements one baseline and one forecasting model of a different type, and we compare results at group level.
+Models Compared:
+- **Baseline:** Seasonal naive (same hour last week), implemented identically in both notebooks
+- **Classical:** SARIMAX with seasonal period 24 and weather/calendar regressors (Abijith ANTO)
+- **Deep Learning:** LSTM encoder-decoder with weather and calendar covariates (Adam DHAOUI)
 
----
+**Validation:** rolling origin (00:00 on day 8 of a month, 168 h test window). Tuning folds Jan-Mar 2012, evaluation folds Apr-Sep 2012, final hold-out Oct-Dec 2012 (used once). Metrics: MAE, RMSE, RMSLE on the count scale.
 
-## 2. Division of work
+**Key Findings:**
+- **SARIMAX** beats the seasonal naive baseline clearly at 1 h (CV RMSLE 0.335 vs 0.468, all 6 folds), but loses to it at 24 h and 168 h on average (0.513 and 0.551 vs 0.468), because a single seasonal period of 24 h cannot represent different weekday and weekend daily profiles.
+- SARIMAX is much **more stable across folds** than the baseline (RMSLE std 0.030-0.046 vs 0.108) and generalises to the hold-out almost unchanged.
+- **LSTM:** ⏳ TBD (fill in after running `02_individual_adam.ipynb`).
+- **Overall winner per horizon:** ⏳ TBD.
 
-Target: approximately **1,500 words per member** (markdown explanations, comments and discussion in the notebooks; code and outputs are not counted).
+## 📁 Repository Structure
 
-### 2.1 Joint notebook (`notebooks/01_joint_eda.ipynb`): group work
+### bike-sharing-demand-forecasting-ITLB366_26A---Group-3-/
 
-| Section | Responsible | Content | Words |
-|---|---|---|---|
-| Data overview and structure | **Abijith** | Time span, frequency, gaps between train blocks (days 1-19 of each month), missing values, data types, datetime features | ~350 |
-| Target analysis and outliers | **Ali** | Distribution of `count`, outliers, anomalies (e.g. weather = 4, humidity = 0), log1p transform and why | ~350 |
-| Trend and seasonality | **Adam** | Hourly, weekly, monthly and yearly patterns, growth 2011 to 2012, decomposition, ACF/PACF, weather and working-day effects | ~350 |
-| Problem definition and validation strategy | **All (joint)** | Target, horizons, exogenous-feature assumption, preprocessing, rolling-origin folds, final hold-out, metrics | ~300 (shared) |
+**data/**
 
-### 2.2 Individual notebooks (`notebooks/02_individual_<name>.ipynb`)
+- train.csv *(Kaggle competition file, not redistributed; see Dataset)*
 
-| Member | Model type | Model | Baseline | Words |
+**notebooks/**
+
+- 01_joint_eda.ipynb *(joint EDA, problem definition, validation strategy)*
+- 02_individual_abijith.ipynb *(baseline + SARIMAX)*
+- 02_individual_adam.ipynb *(baseline + LSTM)*
+- 03_group_comparison.ipynb *(reads the two result files, builds the comparison)*
+
+**results/**
+
+- abijith.csv *(metrics per fold, horizon and model: baseline + SARIMAX)*
+- adam.csv *(metrics per fold, horizon and model: baseline + LSTM)*
+- summary_table.csv *(exported by the comparison notebook)*
+
+**figures/**
+
+- fig_rmsle_by_horizon.png
+- fig_rmsle_by_fold.png
+
+**Other files:** README.md, AI_log.md, requirements.txt
+
+## 🛠️ Dataset
+
+**Source:** [Kaggle, Bike Sharing Demand](https://www.kaggle.com/competitions/bike-sharing-demand/data); original data: Fanaee-T and Gama (2014). Only `train.csv` is used: it contains days 1-19 of each month (24 contiguous blocks, 10,886 hourly rows); days 20 to month end are in the unlabeled `test.csv`. The raw file is never modified. To reproduce: accept the competition rules on Kaggle, download `train.csv` and place it in `data/` (the data is not redistributed here).
+
+**Hourly modelling frame** (built identically in all notebooks, 17,256 hourly rows of which 10,886 are observed):
+| Column | Type | Description |
+|---|---|---|
+| `datetime` | datetime | Complete hourly index; the target is `NaN` in the gaps |
+| `count` | numeric | **Target: hourly rentals** (`casual + registered`) |
+| `y` | numeric | `log1p(count)`, the modelled target |
+| `temp`, `humidity`, `windspeed` | numeric | Weather inputs (`humidity == 0` treated as missing) |
+| `weather` | category 1-3 | Weather situation (category 4, one row, merged into 3) |
+| `holiday`, `workingday` | binary | Calendar effects |
+
+`casual` and `registered` are never used as features (they sum to the target).
+
+## 📈 Results Summary
+
+Mean over the 6 CV folds (Apr-Sep 2012), RMSLE (lower is better). Full tables with MAE and RMSE are in `results/summary_table.csv`.
+
+| Horizon | Seasonal naive | SARIMAX (s=24) | LSTM | Best model |
 |---|---|---|---|---|
-| **Abijith** | Classical statistical | SARIMAX or ETS with Fourier terms and weather exogenous variables | Seasonal naive (same hour last week) | ~1,000 |
-| **Ali** | Machine learning | LightGBM or XGBoost with calendar, lag and weather features | Seasonal naive (same hour last week) | ~1,000 |
-| **Adam** | Advanced / deep learning | LSTM (or Prophet) | Seasonal naive (same hour last week) | ~1,000 |
+| 1 h | 0.468 | **0.335** | ⏳ TBD | ⏳ TBD |
+| 24 h | 0.468 | 0.513 | ⏳ TBD | ⏳ TBD |
+| 168 h | 0.468 | 0.551 | ⏳ TBD | ⏳ TBD |
 
-Each individual notebook contains the following sections, with the approximate words per section:
+The baseline forecasts every horizon from the same lag (168 h), so its score does not change with the horizon.
 
-| Section | Words |
-|---|---|
-| 1. Model choice and justification | ~200 |
-| 2. Implementation (baseline and model) | ~150 |
-| 3. Hyperparameter tuning approach (time-ordered validation only) | ~150 |
-| 4. Evaluation vs baseline (multiple metrics, folds, horizons, plots) | ~200 |
-| 5. Discussion: accuracy, stability, interpretability, computational cost | ~200 |
-| 6. Reflection: challenges, consistency across horizons and metrics, limitations | ~100 |
+**SARIMAX details (CV, mean over folds):**
+| Horizon | MAE | RMSE | RMSLE | Folds better than baseline |
+|---|---|---|---|---|
+| 1 h | 43.7 | 67.3 | 0.335 | 6 / 6 |
+| 24 h | 84.3 | 124.5 | 0.513 | 3 / 6 |
+| 168 h | 90.3 | 131.5 | 0.551 | 2 / 6 |
 
-### 2.3 Supporting responsibilities
+Baseline (CV): MAE 59.9, RMSE 101.1, RMSLE 0.468.
 
-| Responsibility | Responsible | Deliverable | Words equivalent |
+**Hold-out (Oct-Dec 2012), RMSLE:** SARIMAX 0.353 / 0.515 / 0.560 at 1 h / 24 h / 168 h; baseline 0.461; LSTM ⏳ TBD.
+
+**Stability (std of RMSLE across CV folds):** SARIMAX 0.030 / 0.042 / 0.046 (1 h / 24 h / 168 h); seasonal naive 0.108; LSTM ⏳ TBD.
+
+**Selected configurations:**
+- SARIMAX: `(1,0,1)(1,1,1,24)`, 90-day sliding training window, chosen on the Jan-Mar 2012 tuning folds (6 configurations, 39.5 min); mean fit time 202 s per fold.
+- LSTM: ⏳ TBD (lookback, hidden units, learning rate from the tuning table).
+
+## 🚀 Quick Start
+
+1. **Clone repository:**
+```
+git clone https://github.com/abijithanto/bike-sharing-demand-forecasting-ITLB366_26A---Group-3-.git
+cd bike-sharing-demand-forecasting-ITLB366_26A---Group-3-
+```
+
+2. **Install dependencies:**
+```
+pip install -r requirements.txt
+```
+
+3. **Add the data:** place Kaggle's `train.csv` in `data/` (in Colab: upload it to `/content/`).
+
+4. **Run the notebooks in this order** (Kernel > Restart and Run All):
+```
+notebooks/01_joint_eda.ipynb
+notebooks/02_individual_abijith.ipynb     (about 1.5-2 hours on Colab CPU)
+notebooks/02_individual_adam.ipynb        (GPU runtime recommended)
+notebooks/03_group_comparison.ipynb       (needs results/abijith.csv and results/adam.csv)
+```
+Each individual notebook has a `QUICK` switch at the top for a fast smoke test. Colab files are deleted when the session ends: download the CSVs and commit them to `results/`.
+
+## 📋 Requirements
+```
+pandas
+numpy
+matplotlib
+seaborn
+statsmodels
+torch
+jupyter
+```
+Pin the exact versions of your environment with `pip freeze` before submission.
+
+## 👥 Division of Work
+
+| Member | Model | Joint notebook | Other |
 |---|---|---|---|
-| Repo owner, README, final merge, Harvard reference check | **Abijith** | `README.md`, reference list in all notebooks | ~150 |
-| Shared validation framework and metrics (MAE, RMSE, RMSLE, optional sMAPE) | **Ali** | `src/evaluate.py` (or shared notebook function) with short markdown explanation | ~150 |
-| AI-use disclosure log, group comparison and discussion draft, final proofreading | **Adam** | `AI_log.md`, group discussion section | ~150 |
+| Abijith ANTO | Baseline + SARIMAX (s=24, weather regressors) | Section 2 (data overview, time structure), section 3 (target, outliers) | Repository, README, reference check |
+| Adam DHAOUI | Baseline + LSTM encoder-decoder | Section 4 (trend, seasonality, weather effects) | AI log, group discussion draft, proofreading |
+| Both | | Section 5 (problem definition, validation strategy) | `03_group_comparison.ipynb` |
 
-### 2.4 Group discussion (added to each person's notebook)
+*(Proposed split after the group went from three to two members; adjust to what you actually agreed.)*
 
-| Section | Responsible | Words |
-|---|---|---|
-| Which model performed best and why; differences by horizon and metric | Drafted by **Adam**, reviewed by all | ~100 per notebook |
-| Business relevance (rebalancing, staffing, maintenance windows) | Drafted by **Adam**, reviewed by all | (included above) |
+## 🏆 Key Insights
 
-### 2.5 Total per member
+- **Seasonal naive** is a strong benchmark at 24 h and 168 h because it already contains the weekly pattern; it is hard to beat with a model that has a single daily profile.
+- **SARIMAX (s=24)** is excellent for next-hour forecasts and fully interpretable (weather and calendar effects as multiplicative factors, e.g. about 6% lower demand in rain/snow), but cannot separate working-day and weekend profiles: its largest errors are the commuting peaks (08:00, 17:00-18:00) on non-working days. Seasonal differencing (`D = 1`) improved validation RMSLE by about 5-6% but doubled the fit time, and the seasonal MA term sits at the invertibility boundary (-0.998), hinting at a nearly fixed daily template.
+- **LSTM:** ⏳ TBD.
+- **Business relevance:** day-ahead forecasts support rebalancing bikes and staffing redistribution vans; week-ahead forecasts support shift planning and the scheduling of maintenance in low-demand windows. ⏳ TBD: which model to use for which horizon.
+- **Limitations:** weather is assumed known over the horizon (optimistic); only days 1-19 of each month are available; one dataset covering two years; two models.
 
-| Member | Joint EDA | Individual notebook | Supporting role | Group discussion | **Total** |
-|---|---|---|---|---|---|
-| Abijith | ~350 | ~1,000 | ~150 | shared | **~1,500** |
-| Ali | ~350 | ~1,000 | ~150 | shared | **~1,500** |
-| Adam | ~350 | ~1,000 | ~150 | shared | **~1,500** |
+## 📚 References
 
-The shared problem-definition section (~300 words) and the group discussion (~100 words) are written jointly and reused in each notebook.
-
----
-
-## 3. Timeline
-
-| Day | Task | Owner(s) |
-|---|---|---|
-| Day 0 | Repo setup, folder structure, AI log, branches | Abijith (all clone) |
-| Day 1 | Joint EDA (three parallel sections), merge, problem definition | All |
-| Day 2 AM | Shared evaluation code written, reviewed, frozen on `main` | Ali (all review) |
-| Day 2 PM | Baseline and first model version | Individual |
-| Day 3 | Tuning, evaluation, discussion, export `results/<name>.csv` | Individual |
-| Day 4 | Group comparison, README cleanup, final checks, Moodle submission | All (Adam leads discussion, Abijith leads final merge) |
-
----
-
-## 4. Version control and collaboration rules
-
-- Each member works on their own branch (e.g. `abijith/eda`, `ali/evaluation`, `adam/lstm`).
-- Work is merged into `main` through pull requests, reviewed by at least one teammate.
-- Commit messages describe the change (e.g. `Add gap analysis between train blocks`).
-- `git pull origin main` before starting work, push before stopping.
-- Contributions are evidenced by commit history and pull requests (free-rider policy).
-
----
-
-## 5. Submission checklist (each member)
-
-- [ ] Joint notebook (EDA, problem definition, validation strategy) with GitHub link
-- [ ] Individual notebook (implementation, tuning, evaluation, reflections)
-- [ ] Notebooks run top to bottom (Restart and Run All) with outputs and markdown cells
-- [ ] Harvard references used consistently
-- [ ] AI disclosure included (tools, prompts, critical evaluation statement)
-- [ ] Repo accessible to the seminar leader
-- [ ] Submitted on Moodle
-
----
-
-## 6. Sign-off
-
-| Member | Agrees to the above | Date |
-|---|---|---|
-| Abijith | | |
-| Ali | | |
-| Adam | | |
+- Fanaee-T, H. and Gama, J. (2014) 'Event labeling combining ensemble detectors and background knowledge', *Progress in Artificial Intelligence*, 2(2-3), pp. 113-127.
+- Hochreiter, S. and Schmidhuber, J. (1997) 'Long short-term memory', *Neural Computation*, 9(8), pp. 1735-1780.
+- Hyndman, R.J. and Athanasopoulos, G. (2021) *Forecasting: principles and practice*. 3rd edn. Melbourne: OTexts. Available at: https://otexts.com/fpp3/ (Accessed: <date>).
+- Kaggle (2014) *Bike Sharing Demand*. Available at: https://www.kaggle.com/competitions/bike-sharing-demand (Accessed: <date>).
+- Seabold, S. and Perktold, J. (2010) 'statsmodels: econometric and statistical modeling with Python', *Proceedings of the 9th Python in Science Conference*, pp. 92-96.
