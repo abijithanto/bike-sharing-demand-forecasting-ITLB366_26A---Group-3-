@@ -22,7 +22,7 @@ Models Compared:
 - **LSTM:** ⏳ TBD (fill in after running `02_individual_adam.ipynb`).
 - **Overall winner per horizon:** ⏳ TBD.
 
-## 📁 Repository Structure
+## Repository Structure
 
 ### bike-sharing-demand-forecasting-ITLB366_26A---Group-3-/
 
@@ -43,14 +43,10 @@ Models Compared:
 - adam.csv *(metrics per fold, horizon and model: baseline + LSTM)*
 - summary_table.csv *(exported by the comparison notebook)*
 
-**figures/**
 
-- fig_rmsle_by_horizon.png
-- fig_rmsle_by_fold.png
+**Other files:** README.md, requirements.txt
 
-**Other files:** README.md, AI_log.md, requirements.txt
-
-## 🛠️ Dataset
+## Dataset
 
 **Source:** [Kaggle, Bike Sharing Demand](https://www.kaggle.com/competitions/bike-sharing-demand/data); original data: Fanaee-T and Gama (2014). Only `train.csv` is used: it contains days 1-19 of each month (24 contiguous blocks, 10,886 hourly rows); days 20 to month end are in the unlabeled `test.csv`. The raw file is never modified. To reproduce: accept the competition rules on Kaggle, download `train.csv` and place it in `data/` (the data is not redistributed here).
 
@@ -66,7 +62,7 @@ Models Compared:
 
 `casual` and `registered` are never used as features (they sum to the target).
 
-## 📈 Results Summary
+## Results Summary
 
 Mean over the 6 CV folds (Apr-Sep 2012), RMSLE (lower is better). Full tables with MAE and RMSE are in `results/summary_table.csv`.
 
@@ -95,7 +91,7 @@ Baseline (CV): MAE 59.9, RMSE 101.1, RMSLE 0.468.
 - SARIMAX: `(1,0,1)(1,1,1,24)`, 90-day sliding training window, chosen on the Jan-Mar 2012 tuning folds (6 configurations, 39.5 min); mean fit time 202 s per fold.
 - LSTM: ⏳ TBD (lookback, hidden units, learning rate from the tuning table).
 
-## 🚀 Quick Start
+##  Quick Start
 
 1. **Clone repository:**
 ```
@@ -119,7 +115,7 @@ notebooks/03_group_comparison.ipynb       (needs results/abijith.csv and results
 ```
 Each individual notebook has a `QUICK` switch at the top for a fast smoke test. Colab files are deleted when the session ends: download the CSVs and commit them to `results/`.
 
-## 📋 Requirements
+## Requirements
 ```
 pandas
 numpy
@@ -129,9 +125,8 @@ statsmodels
 torch
 jupyter
 ```
-Pin the exact versions of your environment with `pip freeze` before submission.
 
-## 👥 Division of Work
+## Division of Work
 
 | Member | Model | Joint notebook | Other |
 |---|---|---|---|
@@ -141,7 +136,7 @@ Pin the exact versions of your environment with `pip freeze` before submission.
 
 *(Proposed split after the group went from three to two members; adjust to what you actually agreed.)*
 
-## 🏆 Key Insights
+## Key Insights
 
 - **Seasonal naive** is a strong benchmark at 24 h and 168 h because it already contains the weekly pattern; it is hard to beat with a model that has a single daily profile.
 - **SARIMAX (s=24)** is excellent for next-hour forecasts and fully interpretable (weather and calendar effects as multiplicative factors, e.g. about 6% lower demand in rain/snow), but cannot separate working-day and weekend profiles: its largest errors are the commuting peaks (08:00, 17:00-18:00) on non-working days. Seasonal differencing (`D = 1`) improved validation RMSLE by about 5-6% but doubled the fit time, and the seasonal MA term sits at the invertibility boundary (-0.998), hinting at a nearly fixed daily template.
@@ -149,7 +144,6 @@ Pin the exact versions of your environment with `pip freeze` before submission.
 - **Business relevance:** day-ahead forecasts support rebalancing bikes and staffing redistribution vans; week-ahead forecasts support shift planning and the scheduling of maintenance in low-demand windows. ⏳ TBD: which model to use for which horizon.
 - **Limitations:** weather is assumed known over the horizon (optimistic); only days 1-19 of each month are available; one dataset covering two years; two models.
 
-## 📚 References
+##  References
 
 - Fanaee-T, H. and Gama, J. (2014) 'Event labeling combining ensemble detectors and background knowledge', *Progress in Artificial Intelligence*, 2(2-3), pp. 113-127.
-- Hochreiter, S. and Schmidhuber, J. (1997) - Kaggle (2014) *Bike Sharing Demand*. Available at: https://www.kaggle.com/competitions/bike-sharing-demand.
