@@ -118,10 +118,10 @@ pip install -r requirements.txt
 
 4. **Run the notebooks in this order** (Kernel > Restart and Run All):
 ```
-notebooks/01_joint_eda.ipynb
-notebooks/02_individual_abijith.ipynb     (about 1.5-2 hours on Colab CPU)
+notebooks/Joint_EDA.ipynb
+notebooks/Abijith Notebook.ipynb     (about 1.5-2 hours on Colab CPU)
 notebooks/02_individual_adam.ipynb        (GPU runtime recommended)
-notebooks/03_group_comparison.ipynb       (needs results/abijith.csv and results/adam.csv)
+notebooks/Group Comparison.ipynb       (needs results/abijith.csv and results/adam.csv)
 ```
 Each individual notebook has a `QUICK` switch at the top for a fast smoke test. Colab files are deleted when the session ends: download the CSVs and commit them to `results/`.
 
@@ -159,4 +159,12 @@ jupyter
 
 ##  AI Disclosure
 
-"Throughout the preparation of this notebook, AI tools were used. **Perplexity** was used to plan the project, draft the notebook structure and code, and suggest the validation design. Prompts included: 'Create a comparison notebook that fits no models. It should only read two exported result files, abijith.csv and adam.csv. Import warnings, shutil, Path, numpy, pandas, matplotlib and seaborn, silence warnings, and use the whitegrid theme. Create /content/results. If either CSV sits in /content and isn't yet in that folder, move it there. Set RES to the first existing folder among "../results", "results" and "/content/results". Set FIG to a "figures" folder beside RES and create it. Build a dict of the two file paths and assert that neither is missing, with a helpful message telling the user to run the individual notebooks and copy the CSVs into results/. Read both files with "origin" parsed as dates. For each, print the row count, the models, the splits and the horizons.,Group by split, horizon and model, and average mae, rmse and rmsle. Unstack the model level into columns, swap the column levels, and reindex to a MultiIndex of ORDER by [mae, rmse, rmsle]. Round to 3 decimals and show it.'. All AI-generated contributions were critically evaluated, run on the real data, and rewritten where needed. Available at: https://www.perplexity.ai/session/579675d4-0696-41a6-9fdc-ea251693b4cc?view=thread"
+"Throughout the preparation of this notebook, AI tools were used. **Perplexity** was used to plan the project, draft the notebook structure and code, and suggest the validation design.
+
+ Prompts included:
+
+ 1. "Create a comparison notebook that fits no models. It should only read two exported result files, abijith.csv and adam.csv. Import warnings, shutil, Path, numpy, pandas, matplotlib and seaborn, silence warnings, and use the whitegrid theme. Create /content/results. If either CSV sits in /content and isn't yet in that folder, move it there. Set RES to the first existing folder among "../results", "results" and "/content/results". Set FIG to a "figures" folder beside RES and create it. Build a dict of the two file paths and assert that neither is missing, with a helpful message telling the user to run the individual notebooks and copy the CSVs into results/. Read both files with "origin" parsed as dates. For each, print the row count, the models, the splits and the horizons.
+ 
+ 2. "Group by split, horizon and model, and average mae, rmse and rmsle. Unstack the model level into columns, swap the column levels, and reindex to a MultiIndex of ORDER by [mae, rmse, rmsle]. Round to 3 decimals and show it.'. All AI-generated contributions were critically evaluated, run on the real data, and rewritten where needed".
+ 
+  Available at: https://www.perplexity.ai"
