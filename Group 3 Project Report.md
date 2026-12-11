@@ -1,11 +1,8 @@
-# Bike Sharing Demand Forecasting (GHA)
+#Bike Sharing Demand Forecasting (GHA)
 
 **Module:** Advanced Forecasting Techniques for Data Scientists
-
 **Group members:** Abijith ANTO, Adam DHAOUI
-
-**Dataset:** Capital Bikeshare hourly demand, Washington DC, 2011-2012 ([Kaggle: Bike Sharing Demand](https://www.kaggle.com/competitions/bike-sharing-demand/data)
-
+**Dataset:** Capital Bikeshare hourly demand, Washington DC, 2011-2012 ([Kaggle: Bike Sharing Demand](https://www.kaggle.com/competitions/bike-sharing-demand/data); original data: Fanaee-T and Gama, 2014)
 **Repository:** https://github.com/abijithanto/bike-sharing-demand-forecasting-ITLB366_26A---Group-3-
 
 ## 1. Project overview
@@ -31,14 +28,14 @@ Models Compared:
 
 **data/**
 
-- train.csv *(Kaggle dataset)*
+- train.csv *(Kaggle competition file, not redistributed; see Dataset)*
 
 **notebooks/**
 
-- Joint_EDA.ipynb *(joint EDA, problem definition, validation strategy)*
-- Abijith Notebook -SARIMAX.ipynb *(baseline + SARIMAX)*
+- 01_joint_eda.ipynb *(joint EDA, problem definition, validation strategy)*
+- 02_individual_abijith.ipynb *(baseline + SARIMAX)*
 - 02_individual_adam.ipynb *(baseline + LSTM)*
-- Group Comparison.ipynb *(reads the two result files, builds the comparison)*
+- 03_group_comparison.ipynb *(reads the two result files, builds the comparison)*
 
 **results/**
 
@@ -51,13 +48,13 @@ Models Compared:
 
 ## Dataset
 
-**Source:** [Kaggle, Bike Sharing Demand](https://www.kaggle.com/competitions/bike-sharing-demand/data). Only `train.csv` is used: it contains days 1-19 of each month (24 contiguous blocks, 10,886 hourly rows); days 20 to month end are in the unlabeled `test.csv`. The raw file is never modified. 
+**Source:** [Kaggle, Bike Sharing Demand](https://www.kaggle.com/competitions/bike-sharing-demand/data); original data: Fanaee-T and Gama (2014). Only `train.csv` is used: it contains days 1-19 of each month (24 contiguous blocks, 10,886 hourly rows); days 20 to month end are in the unlabeled `test.csv`. The raw file is never modified. To reproduce: accept the competition rules on Kaggle, download `train.csv` and place it in `data/` (the data is not redistributed here).
 
 **Hourly modelling frame** (built identically in all notebooks, 17,256 hourly rows of which 10,886 are observed):
 | Column | Type | Description |
 |---|---|---|
 | `datetime` | datetime | Complete hourly index; the target is `NaN` in the gaps |
-| `count` | numeric | Target: hourly rentals (`casual + registered`) |
+| `count` | numeric | **Target: hourly rentals** (`casual + registered`) |
 | `y` | numeric | `log1p(count)`, the modelled target |
 | `temp`, `humidity`, `windspeed` | numeric | Weather inputs (`humidity == 0` treated as missing) |
 | `weather` | category 1-3 | Weather situation (category 4, one row, merged into 3) |
@@ -67,13 +64,13 @@ Models Compared:
 
 ## Results Summary
 
-Mean over the 6 CV folds (Apr-Sep 2012), RMSLE (lower is better). Full tables with MAE and RMSE are in `summary_table.csv`.
+Mean over the 6 CV folds (Apr-Sep 2012), RMSLE (lower is better). Full tables with MAE and RMSE are in `results/summary_table.csv`.
 
 | Horizon | Seasonal naive | SARIMAX (s=24) | LSTM | Best model |
 |---|---|---|---|---|
-| 1 h | 0.468 | 0.335 | 0.299 | LSTM |
-| 24 h | 0.468 | 0.513 | 0.293 | LSTM |
-| 168 h | 0.468 | 0.551 | 0.310 | LSTM |
+| 1 h | 0.468 | 0.335 | **0.299** | LSTM |
+| 24 h | 0.468 | 0.513 | **0.293** | LSTM |
+| 168 h | 0.468 | 0.551 | **0.310** | LSTM |
 
 The baseline forecasts every horizon from the same lag (168 h), so its score does not change with the horizon.
 
@@ -138,13 +135,11 @@ jupyter
 
 ## Division of Work
 
-| Member | Model | Joint notebook( Joint EDA + Group Comparison) | Other |
+| Member | Model | Joint notebook | Other |
 |---|---|---|---|
-| Abijith ANTO | Baseline + SARIMAX (s=24, weather regressors) | Section 2 (data overview, time structure),Section 4 (trend, seasonality, weather effects) |Accuracy by horizon, Stability and degradation, Repository, README, reference check |
-| Adam DHAOUI | Baseline + LSTM encoder-decoder | Section 3 (target, outliers),Section 6 (summary) |Improvement over the baseline, fold by fold, Group discussion draft, proofreading |
-| Both | | Section 5 (problem definition, validation strategy) | `Group Comparison.ipynb` |
-
-*(Proposed split after the group went from three to two members; adjust to what you actually agreed.)*
+| Abijith ANTO | Baseline + SARIMAX (s=24, weather regressors) | Section 2 (data overview, time structure), section 3 (target, outliers) | Repository, README, reference check |
+| Adam DHAOUI | Baseline + LSTM encoder-decoder | Section 4 (trend, seasonality, weather effects) | AI log, group discussion draft, proofreading |
+| Both | | Section 5 (problem definition, validation strategy) | `03_group_comparison.ipynb` |
 
 ## Key Insights
 
@@ -157,8 +152,3 @@ jupyter
 ##  References
 
 - Fanaee-T, H. and Gama, J. (2014) 'Event labeling combining ensemble detectors and background knowledge', *Progress in Artificial Intelligence*, 2(2-3), pp. 113-127.
-- Kaggle (2014) Bike Sharing Demand. Available at: https://www.kaggle.com/competitions/bike-sharing-demand.
-
-##  AI Disclosure
-
-"Throughout the preparation of this notebook, AI tools were used. **Perplexity** was used to plan the project, draft the notebook structure and code, and suggest the validation design. Prompts included: 'Write a seasonal-naive baseline that forecasts each hour as the observed count from 168 hours (one week) earlier, returning NaN where that hour is unavailable,Build a small grid of non-seasonal and seasonal orders. Optionally trim it when QUICK is on. For each combination, run the tuning origins, score the 24-hour horizon, and record mean rmsle, mae, aic, fit time, and convergence. Sort the results by 24-hour rmsle, print tuning duration, and select the best configuration'. All AI-generated contributions were critically evaluated, run on the real data, and rewritten where needed. Available at: https://www.perplexity.ai/session/0bc61ea6-aeb1-4b9b-95bf-4843ed94bb3c?view=thread"
