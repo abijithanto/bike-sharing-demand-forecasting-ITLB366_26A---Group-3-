@@ -167,4 +167,4 @@ jupyter
  
  2. "Group by split, horizon and model, and average mae, rmse and rmsle. Unstack the model level into columns, swap the column levels, and reindex to a MultiIndex of ORDER by [mae, rmse, rmsle]. Round to 3 decimals and show it.'. All AI-generated contributions were critically evaluated, run on the real data, and rewritten where needed".
  
-  Available at: https://www.perplexity.ai/session/9af51daf-bbdb-41fb-840a-90177f3d9ba8?view=thread"
+ Accessed: December 2026.  Available at: https://www.perplexity.ai/"
