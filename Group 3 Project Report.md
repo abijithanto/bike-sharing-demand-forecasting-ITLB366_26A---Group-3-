@@ -144,8 +144,6 @@ jupyter
 | Adam DHAOUI | Baseline + LSTM encoder-decoder | Section 3 (target, outliers),Section 6 (summary) |Improvement over the baseline, fold by fold, Group discussion draft, proofreading |
 | Both | | Section 5 (problem definition, validation strategy) | `Group Comparison.ipynb` |
 
-*(Proposed split after the group went from three to two members; adjust to what you actually agreed.)*
-
 ## Key Insights
 
 - **Seasonal naive** is a strong benchmark at 24 h and 168 h because it already contains the weekly pattern; it is hard to beat with a model that has a single daily profile.
