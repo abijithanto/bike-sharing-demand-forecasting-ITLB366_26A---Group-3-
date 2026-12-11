@@ -138,10 +138,10 @@ jupyter
 
 ## Division of Work
 
-| Member | Model | Joint notebook | Other |
+| Member | Model | Joint notebook( Joint EDA + Group Comparison) | Other |
 |---|---|---|---|
-| Abijith ANTO | Baseline + SARIMAX (s=24, weather regressors) | Section 2 (data overview, time structure), section 3 (target, outliers) | Repository, README, reference check |
-| Adam DHAOUI | Baseline + LSTM encoder-decoder | Section 4 (trend, seasonality, weather effects) | AI log, group discussion draft, proofreading |
+| Abijith ANTO | Baseline + SARIMAX (s=24, weather regressors) | Section 2 (data overview, time structure),Section 4 (trend, seasonality, weather effects) |Accuracy by horizon, Stability and degradation, Repository, README, reference check |
+| Adam DHAOUI | Baseline + LSTM encoder-decoder | Section 3 (target, outliers),Section 6 (summary) |Improvement over the baseline, fold by fold, Group discussion draft, proofreading |
 | Both | | Section 5 (problem definition, validation strategy) | `Group Comparison.ipynb` |
 
 *(Proposed split after the group went from three to two members; adjust to what you actually agreed.)*
