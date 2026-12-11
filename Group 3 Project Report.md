@@ -1,10 +1,10 @@
-#Bike Sharing Demand Forecasting (GHA)
+# Bike Sharing Demand Forecasting (GHA)
 
 **Module:** Advanced Forecasting Techniques for Data Scientists
 
 **Group members:** Abijith ANTO, Adam DHAOUI
 
-**Dataset:** Capital Bikeshare hourly demand, Washington DC, 2011-2012 ([Kaggle: Bike Sharing Demand](https://www.kaggle.com/competitions/bike-sharing-demand/data); original data: Fanaee-T and Gama, 2014)
+**Dataset:** Capital Bikeshare hourly demand, Washington DC, 2011-2012 ([Kaggle: Bike Sharing Demand](https://www.kaggle.com/competitions/bike-sharing-demand/data)
 
 **Repository:** https://github.com/abijithanto/bike-sharing-demand-forecasting-ITLB366_26A---Group-3-
 
@@ -57,7 +57,7 @@ Models Compared:
 | Column | Type | Description |
 |---|---|---|
 | `datetime` | datetime | Complete hourly index; the target is `NaN` in the gaps |
-| `count` | numeric | **Target: hourly rentals** (`casual + registered`) |
+| `count` | numeric | Target: hourly rentals (`casual + registered`) |
 | `y` | numeric | `log1p(count)`, the modelled target |
 | `temp`, `humidity`, `windspeed` | numeric | Weather inputs (`humidity == 0` treated as missing) |
 | `weather` | category 1-3 | Weather situation (category 4, one row, merged into 3) |
@@ -161,4 +161,4 @@ jupyter
 
 ##  AI Disclosure
 
-"Throughout the preparation of this notebook, AI tools were used Perplexity was used to plan the project, draft the notebook structure and code, and suggest the validation design. Prompts included: 'Write a seasonal-naive baseline that forecasts each hour as the observed count from 168 hours (one week) earlier, returning NaN where that hour is unavailable,Build a small grid of non-seasonal and seasonal orders. Optionally trim it when QUICK is on. For each combination, run the tuning origins, score the 24-hour horizon, and record mean rmsle, mae, aic, fit time, and convergence. Sort the results by 24-hour rmsle, print tuning duration, and select the best configuration'. All AI-generated contributions were critically evaluated, run on the real data, and rewritten where needed. Available at: https://www.perplexity.ai/session/0bc61ea6-aeb1-4b9b-95bf-4843ed94bb3c?view=thread"
+"Throughout the preparation of this notebook, AI tools were used. **Perplexity** was used to plan the project, draft the notebook structure and code, and suggest the validation design. Prompts included: 'Write a seasonal-naive baseline that forecasts each hour as the observed count from 168 hours (one week) earlier, returning NaN where that hour is unavailable,Build a small grid of non-seasonal and seasonal orders. Optionally trim it when QUICK is on. For each combination, run the tuning origins, score the 24-hour horizon, and record mean rmsle, mae, aic, fit time, and convergence. Sort the results by 24-hour rmsle, print tuning duration, and select the best configuration'. All AI-generated contributions were critically evaluated, run on the real data, and rewritten where needed. Available at: https://www.perplexity.ai/session/0bc61ea6-aeb1-4b9b-95bf-4843ed94bb3c?view=thread"
